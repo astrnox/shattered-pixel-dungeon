@@ -1131,6 +1131,10 @@ public class WndSettings extends WndTabbed {
 								GameLog.wipe();
 								Game.platform.resetGenerators();
 							}
+							@Override
+							public void afterCreate() {
+								// no-op: Arabic warning no longer needed in Chinese edition
+							}
 						});
 					}
 				};

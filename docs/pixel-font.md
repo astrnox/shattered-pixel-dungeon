@@ -1,9 +1,11 @@
 # Pixel Chinese Font Setup
 
-By default this fork renders Chinese with a system sans-serif font (legible but
-visually out of place next to the pixel art). The code now supports a bundled
-pixel CJK font: drop one file in and every platform uses it for both Latin and
-Chinese text, keeping the whole UI pixelated.
+This fork **bundles the Zpix pixel CJK font** (v3.3.0, at
+`core/src/main/assets/fonts/zh_pixel.ttf`). Every platform uses it for both
+Latin and Chinese text, keeping the whole UI pixelated. No extra download needed.
+
+To use a different pixel font, just replace that file. If it is missing, the
+game falls back to the stock system fonts.
 
 [中文版](pixel-font.zh-CN.md)
 

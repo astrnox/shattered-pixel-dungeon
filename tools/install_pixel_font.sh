@@ -5,7 +5,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TARGET="$ROOT/core/src/main/assets/fonts/zh_pixel.ttf"
-URL="${1:-https://github.com/SolidZORO/zpix-pixel-font/releases/download/v3.1.8/zpix.ttf}"
+URL="${1:-https://github.com/SolidZORO/zpix-pixel-font/releases/download/v3.3.0/zpix.ttf}"
 
 if [ -f "$TARGET" ]; then
   echo "Already installed: $TARGET"
