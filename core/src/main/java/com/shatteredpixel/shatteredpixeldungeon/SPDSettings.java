@@ -436,9 +436,14 @@ public class SPDSettings extends GameSettings {
 		String code = getString(KEY_LANG, null);
 		if (code == null){
 			return Languages.matchLocale(Locale.getDefault());
-		} else {
-			return Languages.matchCode(code);
 		}
+		//Chinese Edition: this fork only ships English + Simplified Chinese.
+		//Old saves/settings referencing removed languages are migrated to Chinese
+		//so existing players keep a localized experience after upgrading.
+		if ("zh-hant".equals(code) || "zhCN".equalsIgnoreCase(code)){
+			return Languages.CHI_SMPL;
+		}
+		return Languages.matchCode(code);
 	}
 
 	//Window management (desktop only atm)

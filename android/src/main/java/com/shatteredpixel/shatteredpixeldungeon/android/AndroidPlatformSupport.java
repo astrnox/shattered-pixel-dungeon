@@ -393,26 +393,15 @@ public class AndroidPlatformSupport extends PlatformSupport {
 			basicFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/pixel_font.ttf"));
 		}
 		
+		//Chinese pixels: prefer a bundled pixel CJK font when present, else stock fonts.
+		boolean hasPixelCJK = Gdx.files.internal("fonts/zh_pixel.ttf").exists();
+		if (hasPixelCJK) {
+			ZHFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/zh_pixel.ttf"));
+			KRFontGenerator = JPFontGenerator = ZHFontGenerator;
 		//android 7.0+. all asian fonts are nicely contained in one spot
-		if (Gdx.files.absolute("/system/fonts/NotoSansCJK-Regular.ttc").exists()) {
-			//typefaces are 0-JP, 1-KR, 2-SC, 3-TC.
-			int typeFace;
-			switch (SPDSettings.language()) {
-				case JAPANESE:
-					typeFace = 0;
-					break;
-				case KOREAN:
-					typeFace = 1;
-					break;
-				case CHI_SMPL:
-				default:
-					typeFace = 2;
-					break;
-				case CHI_TRAD:
-					typeFace = 3;
-					break;
-			}
-			KRFontGenerator = ZHFontGenerator = JPFontGenerator = new FreeTypeFontGenerator(Gdx.files.absolute("/system/fonts/NotoSansCJK-Regular.ttc"), typeFace);
+		} else if (Gdx.files.absolute("/system/fonts/NotoSansCJK-Regular.ttc").exists()) {
+			//typeface 2 = Simplified Chinese
+			KRFontGenerator = ZHFontGenerator = JPFontGenerator = new FreeTypeFontGenerator(Gdx.files.absolute("/system/fonts/NotoSansCJK-Regular.ttc"), 2);
 			
 		//otherwise we have to go over a few possibilities.
 		} else {

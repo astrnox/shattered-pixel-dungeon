@@ -206,8 +206,12 @@ public class IOSPlatformSupport extends PlatformSupport {
 		resetGenerators(false);
 		fonts = new HashMap<>();
 
-		if (systemfont) {
+		//Chinese pixels: see DesktopPlatformSupport for the fallback strategy.
+		boolean hasPixelCJK = Gdx.files.internal("fonts/zh_pixel.ttf").exists();
+		if (systemfont && !hasPixelCJK) {
 			pixelFontGenerator = smoothFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/droid_sans.ttf"));
+		} else if (hasPixelCJK) {
+			pixelFontGenerator = smoothFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/zh_pixel.ttf"));
 		} else {
 			pixelFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/pixel_font.ttf"));
 			smoothFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/droid_sans.ttf"));

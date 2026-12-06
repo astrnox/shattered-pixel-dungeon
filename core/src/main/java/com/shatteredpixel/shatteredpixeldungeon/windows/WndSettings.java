@@ -1131,17 +1131,6 @@ public class WndSettings extends WndTabbed {
 								GameLog.wipe();
 								Game.platform.resetGenerators();
 							}
-							@Override
-							public void afterCreate() {
-								if (langs.get(langIndex) == Languages.ARABIC){
-									ShatteredPixelDungeon.runOnRenderThread(new Callback() {
-										@Override
-										public void call() {
-											ShatteredPixelDungeon.scene().addToFront(new WndArabicWarn());
-										}
-									});
-								}
-							}
 						});
 					}
 				};
@@ -1237,13 +1226,6 @@ public class WndSettings extends WndTabbed {
 
 						RenderedTextBlock text = PixelScene.renderTextBlock(7);
 						text.maxWidth(w);
-						if (currLang == Languages.ARABIC){
-							for (int i = 0; i < entries.length; i++){
-								entries[i] = ArabicUtils.convertTextBlockForDisplay(entries[i]);
-							}
-							text.rightToLeft = true;
-						}
-
 						text.tokens(entries);
 
 						text.setPos(0, title.bottom() + 4);

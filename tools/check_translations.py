@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MESSAGES = ROOT / "core" / "src" / "main" / "assets" / "messages"
-TARGETS = ("_zh", "_zh-hant")
+TARGETS = ("_zh",)
 # Matches %s, %d, %1$s, %2$d, etc. Do NOT broaden this: %1$sx is one
 # placeholder plus a letter, not two placeholders.
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?[sd]")

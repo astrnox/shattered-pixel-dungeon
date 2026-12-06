@@ -298,6 +298,25 @@ public class WndRanking extends WndTabbed {
 				add(btnSeed);
 			}
 
+			//Chinese Edition: share today's daily result as copy-pasteable text
+			if (Dungeon.hero != null && Dungeon.seed != -1 && Dungeon.daily){
+				final Image shareIcon = Icons.get(Icons.CALENDAR);
+				RedButton btnShare = new RedButton(Messages.get(this, "share_daily")){
+					@Override
+					protected void onClick() {
+						super.onClick();
+						String text = com.shatteredpixel.shatteredpixeldungeon.utils.DailyShare.buildText();
+						if (text != null){
+							com.badlogic.gdx.Gdx.app.getClipboard().setContents(text);
+							shareIcon.hardlight(1f, 1.5f, 0.67f);
+						}
+					}
+				};
+				btnShare.icon(shareIcon);
+				btnShare.setRect(0, buttontop, 115, 16);
+				add(btnShare);
+			}
+
 		}
 		
 		private float statSlot( Group parent, String label, String value, float pos ) {

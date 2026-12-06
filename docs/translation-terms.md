@@ -1,6 +1,7 @@
 # Chinese Translation Conventions
 
-Simplified (`_zh`) and Traditional (`_zh-hant`) Chinese bundles live under
+This fork ships only English (source bundle) and Simplified Chinese (`_zh`).
+All other language bundles were removed deliberately. Bundles live under
 `core/src/main/assets/messages/<category>/`. Consult this table when adding or
 reviewing strings so terminology stays consistent across updates.
 

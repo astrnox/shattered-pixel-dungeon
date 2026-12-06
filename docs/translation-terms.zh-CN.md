@@ -1,7 +1,7 @@
 # 中文翻译术语规范
 
-简体（`_zh`）与繁体（`_zh-hant`）语言包位于
-`core/src/main/assets/messages/<类别>/`。新增或审校文案时请参照下表，保证术语跨版本一致。
+本分支仅保留英文（源语言包）与简体中文（`_zh`），其余语言包已移除。
+语言包位于 `core/src/main/assets/messages/<类别>/`。新增或审校文案时请参照下表，保证术语跨版本一致。
 
 [English](translation-terms.md)
 

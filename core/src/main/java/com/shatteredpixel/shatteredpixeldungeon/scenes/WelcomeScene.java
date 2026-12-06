@@ -236,9 +236,6 @@ public class WelcomeScene extends PixelScene {
 			});
 		}
 
-		if (SPDSettings.language() == Languages.ARABIC){
-			addToFront(new WndSettings.WndArabicWarn());
-		}
 	}
 
 	private void placeTorch( float x, float y ) {
