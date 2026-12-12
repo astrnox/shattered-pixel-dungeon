@@ -338,7 +338,9 @@ public class PixelScene extends Scene {
 		//some systems (macOS mainly) require this back buffer check to ensure
 		// that we're working with real pixels, not logical ones
 		float scale = DeviceCompat.getRealPixelScaleX();
-		RenderedTextBlock result = new RenderedTextBlock( text, size*Math.round(defaultZoom*scale));
+		//Chinese Edition: user-selectable font size multiplier
+		int px = Math.round(size * SPDSettings.fontSizeMultiplier() * Math.round(defaultZoom*scale));
+		RenderedTextBlock result = new RenderedTextBlock( text, px);
 		result.zoom(1/(float)Math.round(defaultZoom*scale));
 		return result;
 	}

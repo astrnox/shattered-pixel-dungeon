@@ -1,0 +1,36 @@
+name: Check Translations
+
+# Validates the Simplified Chinese bundle against the English source:
+# missing/extra keys, printf placeholder mismatches, and line-break warnings.
+# Runs on pushes and pull requests so translation regressions are caught early.
+
+on:
+  push:
+    paths:
+      - 'core/src/main/assets/messages/**'
+      - 'tools/check_translations.py'
+      - '.github/workflows/check-translations.yml'
+  pull_request:
+    paths:
+      - 'core/src/main/assets/messages/**'
+      - 'tools/check_translations.py'
+      - '.github/workflows/check-translations.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run translation checks
+        run: python tools/check_translations.py

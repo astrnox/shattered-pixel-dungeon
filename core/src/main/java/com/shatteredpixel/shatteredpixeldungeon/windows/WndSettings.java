@@ -401,6 +401,7 @@ public class WndSettings extends WndTabbed {
 		ColorBlock sep2;
 		CheckBox chkFont;
 		CheckBox chkVibrate;
+		OptionSlider optFontSize;
 
 		@Override
 		protected void createChildren() {
@@ -599,6 +600,19 @@ public class WndSettings extends WndTabbed {
 			sep2 = new ColorBlock(1, 1, 0xFF000000);
 			add(sep2);
 
+			optFontSize = new OptionSlider(Messages.get(this, "font_size"),
+					Messages.get(this, "font_normal"), Messages.get(this, "font_xl"), 0, 2) {
+				@Override
+				protected void onChange() {
+					if (getSelectedValue() != SPDSettings.fontSize()) {
+						SPDSettings.fontSize(getSelectedValue());
+						ShatteredPixelDungeon.seamlessResetScene();
+					}
+				}
+			};
+			optFontSize.setSelectedValue(SPDSettings.fontSize());
+			add(optFontSize);
+
 			chkFont = new CheckBox(Messages.get(this, "system_font")){
 				@Override
 				protected void onClick() {
@@ -667,6 +681,9 @@ public class WndSettings extends WndTabbed {
 				chkFlipTags.setRect(0, height + GAP, width, BTN_HEIGHT);
 				height = chkFlipTags.bottom();
 			}
+
+			optFontSize.setRect(0, height + GAP, width, SLIDER_HEIGHT);
+			height = optFontSize.bottom();
 
 			sep2.size(width, 1);
 			sep2.y = height + GAP;

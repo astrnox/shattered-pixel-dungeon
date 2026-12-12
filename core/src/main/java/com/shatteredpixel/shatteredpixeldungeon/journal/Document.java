@@ -182,6 +182,8 @@ public enum Document {
 		} else {
 			//special per-page visuals for guidebook
 			switch (page){
+				case Document.GUIDE_QUICKREF:
+					return Icons.get(Icons.TALENT);
 				case Document.GUIDE_INTRO: default:
 					return new ItemSprite(ItemSpriteSheet.MASTERY);
 				case "Examining":
@@ -243,6 +245,7 @@ public enum Document {
 		return pageBody( pagesStates.keySet().toArray(new String[0])[pageIdx] );
 	}
 
+	public static final String GUIDE_QUICKREF       = "QuickRef";
 	public static final String GUIDE_INTRO          = "Intro";
 	public static final String GUIDE_EXAMINING      = "Examining";
 	public static final String GUIDE_SURPRISE_ATKS  = "Surprise_Attacks";
@@ -260,6 +263,7 @@ public enum Document {
 		boolean debug = DeviceCompat.isDebug();
 		//Chinese Edition: full guide available from the start (new saves only;
 		//existing saves overwrite these defaults via Document.restore).
+		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_QUICKREF,       READ);
 		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_INTRO,          READ);
 		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_EXAMINING,      READ);
 		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_SURPRISE_ATKS,  READ);

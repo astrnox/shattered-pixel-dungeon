@@ -122,6 +122,7 @@ public class SPDSettings extends GameSettings {
 
 	public static final String KEY_UI_SIZE 	    = "full_ui";
 	public static final String KEY_SCALE		= "scale";
+	public static final String KEY_FONT_SIZE	= "font_size";
 	public static final String KEY_QUICK_SWAP	= "quickslot_swapper";
 	public static final String KEY_FLIPTOOLBAR	= "flipped_ui";
 	public static final String KEY_FLIPTAGS 	= "flip_tags";
@@ -156,6 +157,22 @@ public class SPDSettings extends GameSettings {
 
 	public static int scale() {
 		return getInt( KEY_SCALE, 0 );
+	}
+	//Chinese Edition: 0=normal, 1=large, 2=extra large
+	public static void fontSize( int value ){
+		put( KEY_FONT_SIZE, value );
+	}
+	
+	public static int fontSize(){
+		return getInt( KEY_FONT_SIZE, 0, 0, 2 );
+	}
+	
+	public static float fontSizeMultiplier(){
+		switch (fontSize()){
+			case 1: return 1.15f;
+			case 2: return 1.30f;
+			default: return 1f;
+		}
 	}
 	
 	public static void quickSwapper(boolean value ){ put( KEY_QUICK_SWAP, value ); }

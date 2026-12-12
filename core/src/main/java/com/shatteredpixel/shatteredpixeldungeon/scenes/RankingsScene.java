@@ -151,7 +151,8 @@ public class RankingsScene extends PixelScene {
 
 		float left = insets.left + (PixelScene.landscape() && !DeviceCompat.isDesktop() ? 10 : 0);
 
-		if (Rankings.INSTANCE.latestDaily != null) {
+		//Chinese Edition: always show daily history entry, even before any daily runs.
+		{
 			IconButton btnDailies = new IconButton(Icons.CALENDAR.get()) {
 				@Override
 				protected void onClick() {

@@ -105,6 +105,12 @@ public class WndDailies extends Window {
 		Collections.reverse(dates);
 
 		boolean first = Rankings.INSTANCE.latestDaily != null;
+		if (dates.isEmpty()) {
+			RenderedTextBlock empty = PixelScene.renderTextBlock(Messages.get(this, "empty"), 7);
+			empty.setPos(0, top);
+			empty.maxWidth(WIDTH);
+			content.add(empty);
+		}
 		for (long l : dates) {
 			if (first) top += 2;
 

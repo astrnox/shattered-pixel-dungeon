@@ -14,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 
 import java.text.NumberFormat;
+import java.io.File;
 import java.util.Locale;
 
 /**
@@ -59,5 +60,22 @@ public class DailyShare {
 			sb.append(Messages.get(DailyShare.class, "replay"));
 		}
 		return sb.toString();
+	}
+
+	/**
+	 * Generates a PNG result card (desktop only, via reflection so core stays
+	 * platform-neutral). Returns the absolute file path, or null if unsupported.
+	 */
+	public static String saveImage() {
+		String text = buildText();
+		if (text == null) return null;
+		try {
+			Class<?> cls = Class.forName("com.shatteredpixel.shatteredpixeldungeon.desktop.ScoreImage");
+			String dir = System.getProperty("user.home") + File.separator + "Pictures" + File.separator + "ShatteredPD-zh";
+			java.lang.reflect.Method m = cls.getMethod("save", String[].class, String.class);
+			return (String) m.invoke(null, (Object) text.split("\\n"), dir);
+		} catch (Throwable t) {
+			return null;
+		}
 	}
 }

@@ -305,11 +305,35 @@ public class WndRanking extends WndTabbed {
 					@Override
 					protected void onClick() {
 						super.onClick();
-						String text = com.shatteredpixel.shatteredpixeldungeon.utils.DailyShare.buildText();
-						if (text != null){
-							com.badlogic.gdx.Gdx.app.getClipboard().setContents(text);
-							shareIcon.hardlight(1f, 1.5f, 0.67f);
-						}
+						ShatteredPixelDungeon.scene().addToFront(new WndOptions(
+								Messages.get(WndRanking.StatsTab.this, "share_daily"),
+								Messages.get(WndRanking.StatsTab.this, "share_daily_desc"),
+								Messages.get(WndRanking.StatsTab.this, "share_text"),
+								Messages.get(WndRanking.StatsTab.this, "share_image"),
+								Messages.get(WndRanking.StatsTab.this, "share_cancel")){
+							@Override
+							protected void onSelect(int index) {
+								super.onSelect(index);
+								if (index == 0){
+									String text = com.shatteredpixel.shatteredpixeldungeon.utils.DailyShare.buildText();
+									if (text != null){
+										com.badlogic.gdx.Gdx.app.getClipboard().setContents(text);
+										ShatteredPixelDungeon.scene().addToFront(new WndMessage(
+												Messages.get(WndRanking.StatsTab.this, "share_text_ok")));
+									}
+								} else if (index == 1){
+									String path = com.shatteredpixel.shatteredpixeldungeon.utils.DailyShare.saveImage();
+									if (path != null){
+										com.badlogic.gdx.Gdx.app.getClipboard().setContents(path);
+										ShatteredPixelDungeon.scene().addToFront(new WndMessage(
+												Messages.get(WndRanking.StatsTab.this, "share_image_ok", path)));
+									} else {
+										ShatteredPixelDungeon.scene().addToFront(new WndMessage(
+												Messages.get(WndRanking.StatsTab.this, "share_image_fail")));
+									}
+								}
+							}
+						});
 					}
 				};
 				btnShare.icon(shareIcon);
