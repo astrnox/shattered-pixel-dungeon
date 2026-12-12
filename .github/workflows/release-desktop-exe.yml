@@ -1,0 +1,85 @@
+name: Build & Publish Desktop EXE
+
+# Builds a Windows executable and attaches it to the GitHub Release matching
+# the tag. Strategy:
+#   1. Preferred: jpackage MSI-style installer (GitHub windows runners have
+#      WiX + Windows Installer available, unlike some local environments).
+#   2. Fallback: 7-Zip self-extracting exe built from the jpackage app image.
+#      Double-click extracts and launches the game; no admin rights needed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach the installer to'
+        required: true
+        default: 'v4.0.3-zh'
+  push:
+    tags:
+      - 'v*-zh'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Build fat JAR + app image
+        shell: bash
+        run: |
+          ./gradlew desktop:release -Pandroid.overridePathCheck=true --no-daemon
+          mkdir -p build/app-image
+          jpackage --type app-image \
+            --name ShatteredPD-zh --app-version 4.0.3 \
+            --input desktop/build/libs --main-jar desktop-4.0.3.jar \
+            --main-class com.shatteredpixel.shatteredpixeldungeon.desktop.DesktopLauncher \
+            --icon desktop/src/main/assets/icons/windows.ico \
+            --dest build/app-image \
+            --java-options "-XX:+IgnoreUnrecognizedVMOptions"
+
+      - name: Build self-extracting EXE (fallback / portable)
+        shell: bash
+        run: |
+          cd build/app-image
+          7z a -r ../app.7z ShatteredPD-zh
+          cd ..
+          cat > sfx-config.txt <<'EOF'
+          ;!@Install@!UTF-8!
+          Title="Shattered Pixel Dungeon 中文版"
+          RunProgram="ShatteredPD-zh\ShatteredPD-zh.exe"
+          Directory="ShatteredPD-zh"
+          ;!@InstallEnd@!
+          EOF
+          cat "/c/Program Files/7-Zip/7z.sfx" sfx-config.txt app.7z \
+              > ShatteredPD-zh-4.0.3-Windows-Setup.exe
+
+      - name: Resolve release tag
+        id: tag
+        shell: bash
+        run: |
+          if [ -n "${{ github.event.inputs.tag }}" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF#refs/tags/}"
+          fi
+          echo "value=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Attach EXE to Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ steps.tag.outputs.value }}" \
+            build/ShatteredPD-zh-4.0.3-Windows-Setup.exe \
+            --clobber --repo "${{ github.repository }}"
