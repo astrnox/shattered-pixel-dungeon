@@ -229,6 +229,7 @@ public class WndSettings extends WndTabbed {
 		OptionSlider optVisGrid;
 		OptionSlider optFollowIntensity;
 		OptionSlider optScreenShake;
+		OptionSlider optWindowMode;
 
 		@Override
 		protected void createChildren() {
@@ -318,6 +319,27 @@ public class WndSettings extends WndTabbed {
 			optScreenShake.setSelectedValue(SPDSettings.screenShake());
 			add(optScreenShake);
 
+			//Chinese Edition: window size preset, desktop only
+			if (DeviceCompat.isDesktop()) {
+				optWindowMode = new OptionSlider(Messages.get(this, "window_mode"),
+						Messages.get(this, "window_auto"), Messages.get(this, "window_wide"), 0, 2) {
+					@Override
+					protected void onChange() {
+						SPDSettings.windowMode(getSelectedValue());
+						com.badlogic.gdx.Graphics.DisplayMode[] modes =
+								com.badlogic.gdx.Gdx.graphics.getDisplayModes();
+						if (modes.length > 0) {
+							com.watabou.utils.Point size = SPDSettings.autoWindowSize(
+									modes[0].width, modes[0].height);
+							SPDSettings.windowResolution(size);
+							com.badlogic.gdx.Gdx.graphics.setWindowedMode(size.x, size.y);
+						}
+					}
+				};
+				optWindowMode.setSelectedValue(SPDSettings.windowMode());
+				add(optWindowMode);
+			}
+
 		}
 
 		@Override
@@ -357,7 +379,12 @@ public class WndSettings extends WndTabbed {
 				optScreenShake.setRect(0, optFollowIntensity.bottom() + GAP, width, SLIDER_HEIGHT);
 			}
 
-			height = optScreenShake.bottom();
+			if (optWindowMode != null) {
+				optWindowMode.setRect(0, optScreenShake.bottom() + GAP, width, SLIDER_HEIGHT);
+				height = optWindowMode.bottom();
+			} else {
+				height = optScreenShake.bottom();
+			}
 		}
 
 	}

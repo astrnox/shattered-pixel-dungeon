@@ -174,6 +174,14 @@ public class DesktopLauncher {
 		
 		config.setWindowSizeLimits( 720, 400, -1, -1 );
 		Point p = SPDSettings.windowResolution();
+		//Chinese Edition: on first launch (default 800x600) pick a size that fits the screen
+		if (SPDSettings.windowMode() == 0 && p.x == 800 && p.y == 600){
+			com.badlogic.gdx.Graphics.DisplayMode[] modes =
+					Lwjgl3ApplicationConfiguration.getDisplayModes();
+			if (modes.length > 0){
+				p = SPDSettings.autoWindowSize(modes[0].width, modes[0].height);
+			}
+		}
 		config.setWindowedMode( p.x, p.y );
 
 		config.setMaximized(SPDSettings.windowMaximized());

@@ -453,6 +453,8 @@ public class SPDSettings extends GameSettings {
 	public static final String KEY_WINDOW_HEIGHT    = "window_height";
 	public static final String KEY_WINDOW_MAXIMIZED = "window_maximized";
 	public static final String KEY_FULLSCREEN_MONITOR = "fullscreen_monitor";
+	//Chinese Edition: 0 = auto-fit to screen, 1 = compact, 2 = wide
+	public static final String KEY_WINDOW_MODE = "window_mode";
 
 	public static void windowResolution( Point p ){
 		put(KEY_WINDOW_WIDTH, p.x);
@@ -480,5 +482,26 @@ public class SPDSettings extends GameSettings {
 
 	public static int fulLScreenMonitor(){
 		return getInt( KEY_FULLSCREEN_MONITOR, 0 );
+	}
+	public static void windowMode( int value ){
+		put( KEY_WINDOW_MODE, value );
+	}
+	
+	public static int windowMode(){
+		return getInt( KEY_WINDOW_MODE, 0, 0, 2 );
+	}
+	
+	/** Pick a sensible window size for the current screen. */
+	public static Point autoWindowSize( int screenW, int screenH ){
+		int mode = windowMode();
+		if (mode == 1) return new Point(960, 540);
+		if (mode == 2) return new Point(1280, 720);
+		//auto: aim for ~60% of screen, snapped to 16:9, within bounds
+		int w = (int)(screenW * 0.6f);
+		int h = (int)(w * 9f / 16f);
+		if (h > screenH * 0.75f){ h = (int)(screenH * 0.75f); w = (int)(h * 16f / 9f); }
+		w = Math.max(800, Math.min(w, screenW - 80));
+		h = Math.max(600, Math.min(h, screenH - 80));
+		return new Point(w, h);
 	}
 }
