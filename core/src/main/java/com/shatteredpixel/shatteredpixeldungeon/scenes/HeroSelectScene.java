@@ -700,14 +700,7 @@ public class HeroSelectScene extends PixelScene {
 				protected void onClick() {
 					super.onClick();
 
-					if (!Badges.isUnlocked(Badges.Badge.VICTORY) && !DeviceCompat.isDebug()){
-						ShatteredPixelDungeon.scene().addToFront( new WndTitledMessage(
-								Icons.get(Icons.CALENDAR),
-								Messages.get(HeroSelectScene.class, "daily"),
-								Messages.get(HeroSelectScene.class, "daily_nowin"))
-						);
-						return;
-					}
+					//Chinese Edition: daily runs are open to everyone, no win requirement.
 
 					long diff = (SPDSettings.lastDaily() + DAY) - Game.realTime;
 					if (diff > 24*HOUR){

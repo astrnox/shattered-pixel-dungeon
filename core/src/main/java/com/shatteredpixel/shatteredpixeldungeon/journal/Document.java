@@ -258,22 +258,22 @@ public enum Document {
 	//pages and default states
 	static {
 		boolean debug = DeviceCompat.isDebug();
-		//hero gets these when guidebook is collected
-		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_INTRO,          debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_EXAMINING,      debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_SURPRISE_ATKS,  debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_IDING,          debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_FOOD,           debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_ALCHEMY,        debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_DIEING,         debug ? READ : NOT_FOUND);
-		//given in sewers
-		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_SEARCHING,      debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put("Strength",           debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put("Upgrades",           debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put("Looting",            debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put("Levelling",          debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put("Positioning",        debug ? READ : NOT_FOUND);
-		ADVENTURERS_GUIDE.pagesStates.put("Magic",              debug ? READ : NOT_FOUND);
+		//Chinese Edition: full guide available from the start (new saves only;
+		//existing saves overwrite these defaults via Document.restore).
+		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_INTRO,          READ);
+		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_EXAMINING,      READ);
+		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_SURPRISE_ATKS,  READ);
+		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_IDING,          READ);
+		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_FOOD,           READ);
+		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_ALCHEMY,        READ);
+		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_DIEING,         READ);
+		ADVENTURERS_GUIDE.pagesStates.put(GUIDE_SEARCHING,      READ);
+		ADVENTURERS_GUIDE.pagesStates.put("Strength",           READ);
+		ADVENTURERS_GUIDE.pagesStates.put("Upgrades",           READ);
+		ADVENTURERS_GUIDE.pagesStates.put("Looting",            READ);
+		ADVENTURERS_GUIDE.pagesStates.put("Levelling",          READ);
+		ADVENTURERS_GUIDE.pagesStates.put("Positioning",        READ);
+		ADVENTURERS_GUIDE.pagesStates.put("Magic",              READ);
 		
 		//given in sewers
 		ALCHEMY_GUIDE.pagesStates.put("Potions",                debug ? READ : NOT_FOUND);

@@ -195,7 +195,8 @@ public class SPDSettings extends GameSettings {
 	}
 
 	public static boolean systemFont(){
-		return getBoolean(KEY_SYSTEMFONT, Languages.requiresSmoothFont(language()));
+		//Chinese Edition: bundled pixel font is the default when available.
+		return getBoolean(KEY_SYSTEMFONT, false);
 	}
 
 	public static void vibration(boolean value){
